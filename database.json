@@ -1,0 +1,112 @@
+{
+  "settings": {
+    "tone": "professional",
+    "soundEnabled": true,
+    "geminiApiKey": ""
+  },
+  "metrics": {
+    "queryCount": 145
+  },
+  "chatHistories": {
+    "ecommerce": [
+      {
+        "sender": "bot",
+        "text": "Hi Tamil! I'm Aria, your ApexCart shopping assistant. I can track your packages, help with returns, or detail our smart items. What can I do for you today?",
+        "timestamp": "2026-09-16T09:28:26.358Z"
+      },
+      {
+        "sender": "user",
+        "text": "dates",
+        "timestamp": "2026-09-16T09:30:40.487Z"
+      },
+      {
+        "sender": "bot",
+        "text": "I don't have records matching that query. You can ask about order #AC-9921 status, check refund logs, return policies, or specs of the Apex Jacket and Neural Sneakers.",
+        "timestamp": "2026-09-16T09:30:41.365Z"
+      }
+    ],
+    "banking": [
+      {
+        "sender": "bot",
+        "text": "Welcome to ApexTrust Bank. I'm Trusty, your secure financial advisor. How can I assist with your accounts, payments, or card protection today?",
+        "timestamp": "2026-09-16T09:28:50.330Z"
+      }
+    ],
+    "telecom": [
+      {
+        "sender": "bot",
+        "text": "Hello Tamil! I'm Nova, your cellular guide. Let me check data caps, review invoice breakdowns, or diagnose signal drops. How can I help you connect today?",
+        "timestamp": "2026-09-16T09:29:24.948Z"
+      },
+      {
+        "sender": "user",
+        "text": "Explain my bill details of $65",
+        "timestamp": "2026-09-16T09:31:33.975Z"
+      },
+      {
+        "sender": "bot",
+        "text": "Your next billing amount is **$65.00** due on **July 25, 2026**.<br>Breakdown:<br>- **Apex Infinite Line**: $60.00<br>- **FCC Surcharges & Taxes**: $5.00<br>Save $5.00/month by registering for paperless Autopay!",
+        "timestamp": "2026-09-16T09:31:35.191Z"
+      }
+    ],
+    "hospitals": [
+      {
+        "sender": "bot",
+        "text": "Welcome to ApexHealth patient portal. I'm Dr. Health, your virtual clinic assistant. I can schedule general consults, print test results, or detail ward hours. What is your query?",
+        "timestamp": "2026-09-16T09:29:37.669Z"
+      },
+      {
+        "sender": "user",
+        "text": "Explain Routine Blood Panel reports",
+        "timestamp": "2026-09-16T09:31:50.583Z"
+      },
+      {
+        "sender": "bot",
+        "text": "Your **Routine Blood Panel** results from July 14 are back. Standard indicators are healthy, though **LDL Cholesterol is slightly elevated at 112 mg/dL** (Optimal is <100). The clinic recommends dietary adjustments and a repeat check in 90 days.",
+        "timestamp": "2026-09-16T09:31:51.294Z"
+      }
+    ],
+    "travel": [],
+    "education": [],
+    "software": []
+  },
+  "customFaqs": {
+    "ecommerce": [],
+    "banking": [],
+    "telecom": [],
+    "hospitals": [],
+    "travel": [],
+    "education": [],
+    "software": []
+  },
+  "handoffSessions": {
+    "ecommerce": {
+      "status": "none",
+      "lastUpdated": "2026-09-16T09:28:26.316Z"
+    },
+    "banking": {
+      "status": "none",
+      "lastUpdated": "2026-09-16T09:28:26.316Z"
+    },
+    "telecom": {
+      "status": "none",
+      "lastUpdated": "2026-09-16T09:28:26.316Z"
+    },
+    "hospitals": {
+      "status": "none",
+      "lastUpdated": "2026-09-16T09:28:26.316Z"
+    },
+    "travel": {
+      "status": "none",
+      "lastUpdated": "2026-09-16T09:28:26.316Z"
+    },
+    "education": {
+      "status": "none",
+      "lastUpdated": "2026-09-16T09:28:26.316Z"
+    },
+    "software": {
+      "status": "none",
+      "lastUpdated": "2026-09-16T09:28:26.316Z"
+    }
+  }
+}

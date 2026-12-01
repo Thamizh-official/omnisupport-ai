@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OmniSupport AI - Premium Multi-Industry Customer Support Hub. Experience AI agents that adapt dynamically.">
+  <title>OmniSupport AI - Multi-Industry Assistant & Console</title>
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- CDN Links for Chart.js and Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="theme-ecommerce">
+
+  <!-- Toast Notification Overlay -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="logo-section">
+      <div class="logo-icon" id="logo-icon-id">
+        <i data-lucide="cpu"></i>
+      </div>
+      <span class="logo-text">OmniSupport AI Hub</span>
+    </div>
+    
+    <div class="nav-controls">
+      <!-- View Toggle -->
+      <div class="toggle-switch-container">
+        <button id="btn-toggle-customer" class="toggle-btn active">
+          <i data-lucide="user"></i> Client Experience
+        </button>
+        <button id="btn-toggle-admin" class="toggle-btn">
+          <i data-lucide="shield-alert"></i> Agent Console
+        </button>
+      </div>
+
+      <!-- Light/Dark Mode Switcher -->
+      <button id="btn-theme-toggle" class="theme-toggle-btn" title="Toggle Theme">
+        <i data-lucide="sun" class="sun-icon"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- CLIENT PORTAL VIEW -->
+  <main id="view-customer" class="view-panel active customer-view">
+    
+    <!-- Left Navigation Industry Switcher Sidebar (Supreme UX Update) -->
+    <nav class="client-industry-sidebar">
+      <div class="sidebar-header-hint">INDUSTRIES</div>
+      
+      <button class="industry-nav-btn active" data-industry="ecommerce" title="E-Commerce Store">
+        <i data-lucide="shopping-bag"></i>
+        <span>Retail Store</span>
+      </button>
+      
+      <button class="industry-nav-btn" data-industry="banking" title="Banking Portal">
+        <i data-lucide="landmark"></i>
+        <span>ApexTrust Bank</span>
+      </button>
+      
+      <button class="industry-nav-btn" data-industry="telecom" title="Telecom Portal">
+        <i data-lucide="phone-call"></i>
+        <span>ApexMobile</span>
+      </button>
+      
+      <button class="industry-nav-btn" data-industry="hospitals" title="Healthcare Desk">
+        <i data-lucide="heart-pulse"></i>
+        <span>ApexHealth Care</span>
+      </button>
+      
+      <button class="industry-nav-btn" data-industry="travel" title="Travel Booking">
+        <i data-lucide="plane-takeoff"></i>
+        <span>ApexTravels</span>
+      </button>
+      
+      <button class="industry-nav-btn" data-industry="education" title="University Desk">
+        <i data-lucide="graduation-cap"></i>
+        <span>Apex Academy</span>
+      </button>
+      
+      <button class="industry-nav-btn" data-industry="software" title="Developer Console">
+        <i data-lucide="terminal"></i>
+        <span>Apex DevSuite</span>
+      </button>
+    </nav>
+
+    <!-- Center Workspace (Dynamically rendered industry portal) -->
+    <div id="portal-workspace" class="portal-side">
+      <!-- Dynamic code loaded here by app.js -->
+    </div>
+
+    <!-- Right Workspace (Chatbot Assistant Panel) -->
+    <div class="chat-side">
+      <!-- Bot Header -->
+      <div class="chat-header">
+        <div class="chat-avatar-container">
+          <div class="chat-status-indicator">
+            <div id="bot-avatar-badge" class="chat-bot-avatar">AE</div>
+            <span id="bot-status-dot" class="status-dot"></span>
+          </div>
+          <div class="chat-title">
+            <h4 id="bot-display-name">Aria</h4>
+            <span class="chat-subtitle" id="bot-status-subtext">
+              <i data-lucide="zap" style="width: 12px; height: 12px;"></i> AI Online
+            </span>
+          </div>
+        </div>
+        
+        <!-- Action Options -->
+        <button id="btn-chat-reset" class="chat-action-button" title="Clear Chat History">
+          <i data-lucide="rotate-ccw" style="width: 16px; height: 16px;"></i>
+        </button>
+      </div>
+
+      <!-- Quick Actions Floating Popup (Supreme UX) -->
+      <div id="quick-actions-popup" class="quick-actions-popup-menu">
+        <div class="popup-menu-header">
+          <i data-lucide="sparkles" style="width: 12px; height: 12px; color: var(--accent);"></i>
+          <span>Interactive Assist Options</span>
+        </div>
+        <div id="chat-quick-actions-panel" class="quick-actions-panel-list">
+          <!-- Appended dynamically per industry in app.js -->
+        </div>
+      </div>
+
+      <!-- Messages View -->
+      <div id="chat-messages" class="chat-messages">
+        <!-- Initial messages are appended dynamically -->
+      </div>
+
+      <!-- Quick Reply Suggestions -->
+      <div id="chat-quick-replies" class="quick-replies-panel" style="display: none;">
+        <!-- Retained for suggestions fallback -->
+      </div>
+
+      <!-- Chat Input Field -->
+      <div class="chat-input-container">
+        <button id="btn-toggle-quick-actions" class="chat-action-button" title="Quick Assist Questions">
+          <i data-lucide="sparkles" style="width: 16px; height: 16px;"></i>
+        </button>
+        <input type="text" id="chat-input-field" class="chat-input-field" placeholder="Ask anything about your account/portal...">
+        <button id="btn-chat-send" class="chat-action-button chat-send-button" title="Send Message">
+          <i data-lucide="send" style="width: 16px; height: 16px;"></i>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- AGENT CONSOLE VIEW (Dashboard, Live Handoff, FAQ Editor, Settings) -->
+  <main id="view-admin" class="view-panel admin-view">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <button class="sidebar-item active" data-tab="tab-dashboard" id="btn-tab-dashboard">
+        <i data-lucide="layout-dashboard"></i> Dashboard Analytics
+      </button>
+      <button class="sidebar-item" data-tab="tab-live-chats" id="btn-tab-live-chats">
+        <i data-lucide="message-square"></i> Live Chat Desk
+      </button>
+      <button class="sidebar-item" data-tab="tab-faq-manager" id="btn-tab-faq-manager">
+        <i data-lucide="database"></i> FAQ Manager
+      </button>
+      <button class="sidebar-item" data-tab="tab-settings" id="btn-tab-settings">
+        <i data-lucide="sliders"></i> Core Settings
+      </button>
+    </aside>
+
+    <!-- Content Screen -->
+    <section class="admin-content">
+      
+      <!-- TAB 1: Analytics Dashboard -->
+      <div id="tab-dashboard" class="admin-tab-content active">
+        <h2>Analytics Overview</h2>
+        
+        <!-- Metric Cards -->
+        <div class="metrics-row">
+          <div class="metric-widget">
+            <div class="metric-details">
+              <h5>Total Queries</h5>
+              <div class="val" id="metric-total-queries">142</div>
+            </div>
+            <div class="metric-icon">
+              <i data-lucide="message-circle"></i>
+            </div>
+          </div>
+          
+          <div class="metric-widget">
+            <div class="metric-details">
+              <h5>AI Autopilot Rate</h5>
+              <div class="val" id="metric-autopilot-rate">94.8%</div>
+            </div>
+            <div class="metric-icon">
+              <i data-lucide="cpu"></i>
+            </div>
+          </div>
+          
+          <div class="metric-widget">
+            <div class="metric-details">
+              <h5>Average CSAT</h5>
+              <div class="val">4.92 / 5</div>
+            </div>
+            <div class="metric-icon">
+              <i data-lucide="smile"></i>
+            </div>
+          </div>
+
+          <div class="metric-widget">
+            <div class="metric-details">
+              <h5>Open Handoffs</h5>
+              <div class="val" id="metric-active-handoffs">0</div>
+            </div>
+            <div class="metric-icon" style="color: #ef4444; background-color: rgba(239, 68, 68, 0.1);">
+              <i data-lucide="user-x"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="portal-grid-2">
+          <div class="omni-card">
+            <h3><i data-lucide="bar-chart-3"></i> Query Distribution by Industry</h3>
+            <div style="position: relative; height: 260px; width: 100%;">
+              <canvas id="chart-queries-distribution"></canvas>
+            </div>
+          </div>
+          
+          <div class="omni-card">
+            <h3><i data-lucide="trending-up"></i> Conversational Uptime (Hourly)</h3>
+            <div style="position: relative; height: 260px; width: 100%;">
+              <canvas id="chart-uptime"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Live Chat Desk (Takeover console) -->
+      <div id="tab-live-chats" class="admin-tab-content">
+        <h2>Live Handoff Panel</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 8px;">When a user asks to speak with an agent, their conversation appears below. Click **"Takeover Chat"** to pause AI autopilot and respond manually.</p>
+        
+        <div class="live-chat-panel">
+          <!-- Left Session List -->
+          <div class="live-chat-sessions" id="live-sessions-list">
+            <div class="session-list-header">Active Chats</div>
+            <div id="empty-sessions-notice" style="padding: 24px; text-align: center; color: var(--text-muted); font-size: 13px;">
+              No customers requesting human assistance at this time.
+            </div>
+            <!-- Session cards appended dynamically -->
+          </div>
+
+          <!-- Right Takeover Workspace -->
+          <div class="takeover-chat-area" id="takeover-workspace" style="display: none;">
+            <div class="takeover-header">
+              <div>
+                <h4 id="takeover-user-title">Tamil Selvan</h4>
+                <div class="takeover-status-badge">
+                  <span class="status-dot"></span> Status: <span id="takeover-status-text" style="color: #ef4444;">Awaiting Agent</span>
+                </div>
+              </div>
+              <button id="btn-takeover-toggle" class="takeover-btn">
+                <i data-lucide="radio"></i> Takeover Chat
+              </button>
+            </div>
+
+            <!-- Messages log -->
+            <div id="takeover-chat-messages" class="takeover-messages">
+              <!-- Chat bubbles -->
+            </div>
+
+            <!-- Takeover Input -->
+            <div class="chat-input-container">
+              <input type="text" id="takeover-input-field" class="chat-input-field" placeholder="Type a response to the customer..." disabled>
+              <button id="btn-takeover-send" class="chat-action-button chat-send-button" title="Send Response" disabled>
+                <i data-lucide="send" style="width: 16px; height: 16px;"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: FAQ Database Manager -->
+      <div id="tab-faq-manager" class="admin-tab-content">
+        <h2>FAQ Database Editor</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 16px;">Modify the local AI agent's knowledge base. Any questions matching these keywords will trigger the configured answers instantly.</p>
+        
+        <div class="portal-grid-2">
+          <!-- List Panel -->
+          <div class="omni-card" style="display: flex; flex-direction: column; gap: 16px;">
+            <h3><i data-lucide="database"></i> Configured FAQs</h3>
+            
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="faq-industry-filter">Select Industry</label>
+              <select id="faq-industry-filter" class="form-select">
+                <option value="ecommerce">E-Commerce</option>
+                <option value="banking">Banking</option>
+                <option value="telecom">Telecom</option>
+                <option value="hospitals">Healthcare</option>
+                <option value="travel">Travel</option>
+                <option value="education">Education</option>
+                <option value="software">IT Developer</option>
+              </select>
+            </div>
+
+            <div id="faq-manager-list" class="faq-manager-list">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+
+          <!-- Add Form -->
+          <div class="omni-card">
+            <h3><i data-lucide="plus-circle"></i> Add New FAQ Entry</h3>
+            <form id="form-add-faq" onsubmit="return false;">
+              <div class="form-group">
+                <label for="new-faq-keywords">Keywords (comma separated)</label>
+                <input type="text" id="new-faq-keywords" class="form-input" placeholder="e.g. coupon, discount, deal" required>
+              </div>
+              <div class="form-group">
+                <label for="new-faq-answer">Answer Content</label>
+                <textarea id="new-faq-answer" rows="5" class="form-textarea" placeholder="Provide the detailed reply for the bot to output..." required></textarea>
+              </div>
+              <button id="btn-submit-faq" type="button" class="btn-primary" style="width: 100%;">
+                <i data-lucide="save"></i> Save FAQ Entry
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Core Settings -->
+      <div id="tab-settings" class="admin-tab-content">
+        <h2>Core AI Engine Settings</h2>
+        
+        <div class="portal-grid-2">
+          <div class="omni-card">
+            <h3><i data-lucide="brain-circuit"></i> AI Response Customization</h3>
+            
+            <div class="form-group">
+              <label for="settings-ai-tone">Agent Tone</label>
+              <select id="settings-ai-tone" class="form-select">
+                <option value="professional">Professional (Default, formal & direct)</option>
+                <option value="casual">Casual (Friendly, energetic, uses emojis)</option>
+                <option value="empathetic">Empathetic (Patient, reassuring, customer-care first)</option>
+                <option value="technical">Technical (Structured log format, developer style)</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="settings-sound-effects">Audio Notification Sound</label>
+              <select id="settings-sound-effects" class="form-select">
+                <option value="enabled">Chime alerts enabled</option>
+                <option value="disabled">Muted</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="omni-card">
+            <h3><i data-lucide="key-round"></i> LLM Autopilot (Optional)</h3>
+            <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 12px;">By default, the AI agent uses local contextual matching to answer questions. Paste a Gemini API Key to enable authentic Generative AI responses that process any questions flexibly!</p>
+            
+            <div class="form-group">
+              <label for="settings-gemini-key">Gemini API Key</label>
+              <input type="password" id="settings-gemini-key" class="form-input" placeholder="Paste your AIzaSy... API key here">
+            </div>
+            
+            <button id="btn-save-settings" class="btn-primary" style="width: 100%;">
+              <i data-lucide="lock"></i> Save Settings & API Keys
+            </button>
+            <div id="api-status-notice" style="margin-top: 10px; font-size: 12px;"></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Script Modules loading -->
+  <script src="knowledge-base.js"></script>
+  <script src="ai-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
